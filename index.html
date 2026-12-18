@@ -4,16 +4,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KickZ | Luxury Fashion &amp; Essentials</title>
+    <title>KickZ | Curated Amazon Luxury & Essentials</title>
     <meta name="description"
-        content="Explore the most expensive watches, most expensive bags and most expensive perfumes in the world, with prices and details." />
-    <link rel="icon" type="image/svg+xml"
-        href="https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/svgs/solid/bolt.svg" />
+        content="Explore the most expensive watches, most expensive bags and most expensive perfumes in the world, with prices and details.">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffef08'/%3E%3Cstop offset='1' stop-color='%23ff9a03'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpolygon points='56.6,12.7 24.4,55.7 46.9,55.7 41,87.4 75.7,42 52.7,42' fill='%230a0a0a'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script>tailwind.config = { theme: { extend: { colors: { obsidian: '#0a0a0a', charcoal: '#141414', graphite: '#1e1e1e', gold: { DEFAULT: '#FFD700', light: '#FFF3B0', dark: '#D4AF37', accent: '#FFA500', muted: 'rgba(255,215,0,0.15)' } }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } }</script>
     <style>
         body {
@@ -86,6 +85,89 @@
             padding: 10px
         }
 
+        /* ===== HORIZONTAL PRODUCT CAROUSELS ===== */
+        .product-carousel-shell {
+            position: relative;
+            padding: 0 46px;
+        }
+
+        .product-carousel-track {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding: 8px 2px 18px;
+        }
+
+        .product-carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-carousel-track>.product-card {
+            flex: 0 0 calc((100% - 48px) / 3);
+            min-width: 0;
+            scroll-snap-align: start;
+        }
+
+        .product-carousel-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 5;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 215, 0, .55);
+            border-radius: 9999px;
+            color: #FFD700;
+            background: rgba(20, 20, 20, .96);
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
+            transition: background .2s, color .2s, transform .2s;
+        }
+
+        .product-carousel-arrow:hover {
+            background: #FFD700;
+            color: #0a0a0a;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .product-carousel-arrow.prev {
+            left: 0;
+        }
+
+        .product-carousel-arrow.next {
+            right: 0;
+        }
+
+        @media (max-width: 900px) {
+            .product-carousel-track>.product-card {
+                flex-basis: calc((100% - 24px) / 2);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-carousel-shell {
+                padding: 0 36px;
+            }
+
+            .product-carousel-track {
+                gap: 14px;
+            }
+
+            .product-carousel-track>.product-card {
+                flex-basis: 100%;
+            }
+
+            .product-carousel-arrow {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
         .pdp-img {
             width: 100%;
             height: 420px;
@@ -93,6 +175,157 @@
             background: #fff;
             border-radius: 24px;
             padding: 12px
+        }
+
+        /* ===== HERO SHOWCASE (4 luxury boxes) ===== */
+        .hero-glow {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(600px 400px at 85% 30%, rgba(255, 215, 0, .12), transparent 70%),
+                radial-gradient(500px 300px at 10% 100%, rgba(255, 165, 0, .07), transparent 70%)
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            grid-template-rows: 250px 190px;
+            gap: 14px
+        }
+
+        .showcase-grid .sc-1 {
+            grid-row: 1 / span 1
+        }
+
+        .showcase-grid .sc-4 {
+            grid-row: 1 / span 2;
+            grid-column: 2
+        }
+
+        .showcase-grid .sc-2 {
+            grid-column: 1;
+            grid-row: 2
+        }
+
+        .showcase-grid .sc-3 {
+            display: none
+        }
+
+        .sc-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            border: 1.5px solid rgba(255, 215, 0, .35);
+            background: #fff;
+            cursor: pointer;
+            transition: transform .4s, border-color .4s, box-shadow .4s
+        }
+
+        .sc-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFD700;
+            box-shadow: 0 25px 50px -15px rgba(255, 215, 0, .35)
+        }
+
+        .sc-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 22px 22px 58px;
+            transition: transform .5s
+        }
+
+        .sc-card:hover img {
+            transform: scale(1.06)
+        }
+
+        .sc-label {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 14px;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, .92) 55%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 8px
+        }
+
+        .sc-label .n {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #fff
+        }
+
+        .sc-label .c {
+            font-size: 10px;
+            color: #FFD700;
+            font-weight: 600
+        }
+
+        .sc-label .p {
+            font-size: 14px;
+            font-weight: 800;
+            color: #FFD700;
+            white-space: nowrap
+        }
+
+        .sc-float {
+            animation: scFloat 6s ease-in-out infinite
+        }
+
+        .sc-float.d2 {
+            animation-delay: -1.5s
+        }
+
+        .sc-float.d3 {
+            animation-delay: -3s
+        }
+
+        .sc-float.d4 {
+            animation-delay: -4.5s
+        }
+
+        @keyframes scFloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-7px)
+            }
+        }
+
+        .sc-float:hover {
+            animation-play-state: paused
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sc-float {
+                animation: none
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .showcase-grid {
+                grid-template-rows: 210px 170px
+            }
+        }
+
+        @media (max-width: 480px) {
+            .showcase-grid {
+                grid-template-rows: 180px 150px;
+                gap: 10px
+            }
+
+            .sc-card img {
+                padding: 14px 14px 52px
+            }
         }
     </style>
 </head>
@@ -159,24 +392,34 @@
     <main id="app-main">
         <div id="home-view">
             <section class="relative overflow-hidden border-b border-gold/20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
-                    <div class="lg:col-span-7 space-y-6">
-                        <div
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest">
-                            <i class="fa-brands fa-amazon"></i> Official Amazon Curated Storefront
+                <div class="hero-glow"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div
+                                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest">
+                                <i class="fa-brands fa-amazon"></i> Official Amazon Curated Storefront
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1]">Compare <span
+                                    class="text-white">Affordable</span> Steals & <br /><span
+                                    class="gold-gradient-text font-serif italic font-bold">Luxury Amazon Finds.</span>
+                            </h1>
+                            <p class="text-gray-300 text-base sm:text-lg max-w-2xl">Welcome to <strong
+                                    class="text-white">KickZ</strong>. We handpick top-tier lifestyle products across 6
+                                signature categories. Click any item to inspect high-res angles and jump instantly to
+                                Amazon to purchase securely.</p>
+                            <div class="pt-2">
+                                <p class="text-xs uppercase tracking-widest text-gray-400 mb-3 font-semibold">Explore
+                                    Categories:</p>
+                                <div class="flex flex-wrap gap-2.5" id="quick-jump-pills"></div>
+                            </div>
+                            <a href="#catalog-sections-container"
+                                class="inline-flex items-center gap-2 text-sm text-gold/90 hover:text-gold pt-2"><span>Scroll
+                                    to explore the full
+                                    collection</span><i class="fa-solid fa-arrow-down text-xs"></i></a>
                         </div>
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1]">Compare <span
-                                class="text-white">Affordable</span> Steals & <br /><span
-                                class="gold-gradient-text font-serif italic font-bold">Luxury Amazon Finds.</span></h1>
-                        <p class="text-gray-300 text-base sm:text-lg max-w-2xl">Welcome to <strong
-                                class="text-white">KickZ</strong>. We handpick top-tier lifestyle products across 6
-                            signature categories. Click any item to inspect high-res angles and jump instantly to Amazon
-                            to purchase securely.</p>
-                        <div class="pt-2">
-                            <p class="text-xs uppercase tracking-widest text-gray-400 mb-3 font-semibold">Explore
-                                Categories:</p>
-                            <div class="flex flex-wrap gap-2.5" id="quick-jump-pills"></div>
-                            <i class="fa-solid fa-bolt text-obsidian text-lg"></i>
+                        <div class="lg:col-span-5">
+                            <div class="showcase-grid" id="hero-showcase"></div>
                         </div>
                     </div>
                 </div>
@@ -243,54 +486,135 @@
                 <p>© 2026 KickZ. All rights reserved.</p>
             </div>
         </div>
-
-        </div>
-
     </footer>
     <script>
+        /* ===== AMAZON ASSOCIATES TAG ===== */
+        const AFFILIATE_TAG = 'kickcz08-20';
+
         const CATEGORIES = [{ id: 'Shoes', title: 'Shoes', sub: 'Cheap & Luxury Shoes' }, { id: 'Watches', title: 'Watches', sub: 'Everyday & Luxury Watches' }, { id: 'Perfumes', title: 'Perfumes', sub: 'Long Lasting Perfumes' }, { id: 'Bags', title: 'Bags', sub: 'Travel & Luxury Bags' }, { id: 'Glasses', title: 'Glasses', sub: 'Stylish & Premium Glasses' }];
         const KICKZK_PRODUCTS = [
-            { id: 'shoe-cheap-1', name: "Clarks Men's Bushacre 2 Chukka Boot", category: 'Shoes', tier: 'Cheap', price: 57.19, rating: 4.3, reviews: 25033, amazonUrl: 'https://www.amazon.com/dp/B07F4BX2XG', images: ['https://m.media-amazon.com/images/I/71ThrKpTD5L._AC_SY535_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81sLv-gucGL._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/91F1z4yj09L._AC_SY625_AIweblab1392912,T1_.jpg'], description: 'Classic desert-inspired chukka boot.' },
-            { id: 'shoe-cheap-2', name: 'Parfeying Mens Sheepskin Slippers', category: 'Shoes', tier: 'Cheap', price: 69.99, rating: 4.5, reviews: 174, amazonUrl: 'https://www.amazon.com/dp/B0D7CP2W2L', images: ['https://m.media-amazon.com/images/I/71PQ6haV1eL._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71I2AnqUu0L._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71WKtlBVtoL._AC_SY625_AIweblab1392912,T1_.jpg'], description: 'Plush wool shearling lined slippers.' },
-            { id: 'shoe-cheap-3', name: 'Cole Haan Grand Crosscourt Sneaker', category: 'Shoes', tier: 'Cheap', price: 87, rating: 4.7, reviews: 412, amazonUrl: 'https://www.amazon.com/dp/B0D8MY9Y33', images: ['https://m.media-amazon.com/images/I/61qXr3ysCGL._AC_SX625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/716RdFHM8JL._AC_SX625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61eHfgSmsfL._AC_SX625_AIweblab1392912,T1_.jpg'], description: 'Shock-absorbing trainer.' },
-            { id: 'shoe-exp-1', name: 'Nike Air Jordan 1 Low OG Mocha', category: 'Shoes', tier: 'Expensive', price: 800, rating: 5, reviews: 89, amazonUrl: 'https://www.amazon.com/dp/B0BPJNH89T', images: ['https://m.media-amazon.com/images/I/61oYRYzQCWL._AC_SX625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71cMhtLjt3L._AC_SX625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71ykYpewUaL._AC_SX625_AIweblab1392912,T1_.jpg'], description: 'Air Jordan 1 Low Mocha.' },
-            { id: 'shoe-exp-2', name: 'John Varvatos Windsor Wingtip Boot', category: 'Shoes', tier: 'Expensive', price: 709, rating: 4.9, reviews: 64, amazonUrl: 'https://www.amazon.com/dp/B0H7FTJWVX', images: ['https://m.media-amazon.com/images/I/71z3y0Kf5OL._AC_SY675_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71SPHKsrlqL._AC_SY675_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71Br9sVo4xL._AC_SY675_AIweblab1392912,T1_.jpg'], description: 'Premium leather boot.' },
-            { id: 'shoe-exp-3', name: "John Varvatos Thompson Slip on", category: 'Shoes', tier: 'Expensive', price: 373, rating: 4.7, reviews: 184, amazonUrl: 'https://www.amazon.com/dp/B0H7FN7CN2', images: ['https://m.media-amazon.com/images/I/71WhPfFXqLL._AC_SY695_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61t25jlG-PL._AC_SY695_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61N+Mikbs+L._AC_SY695_AIweblab1392912,T1_.jpg'], description: 'Luxury slip-on.' },
-            { id: 'watch-cheap-1', name: 'OLEVS Luxury Big Face Watch', category: 'Watches', tier: 'Cheap', price: 42, rating: 4.6, reviews: 489, amazonUrl: 'https://www.amazon.com/dp/B0D7C6CRNC', images: ['https://m.media-amazon.com/images/I/71gWoIH59oL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81twGyhBMML._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71QZMuX025L._AC_SX535_AIweblab1392912,T1_.jpg'], description: 'Stainless steel watch.' },
-            { id: 'watch-cheap-2', name: 'OLEVS Mens Business Dress Watch', category: 'Watches', tier: 'Cheap', price: 42, rating: 4.7, reviews: 350, amazonUrl: 'https://www.amazon.com/dp/B0H5BYDXGM', images: ['https://m.media-amazon.com/images/I/71qwaU8juhL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61nh6m7MglL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61JjEpJ8UlL._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Waterproof casual watch.' },
-            { id: 'watch-cheap-3', name: 'OLEVS Automatic Mens Watch', category: 'Watches', tier: 'Cheap', price: 95, rating: 4.5, reviews: 290, amazonUrl: 'https://www.amazon.com/dp/B09ZXCTWZJ', images: ['https://m.media-amazon.com/images/I/71r33xG6V8L._AC_SX466_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71Id0Zf6KzL._AC_SX385_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61zYXUJV-fL._AC_SX385_AIweblab1392912,T1_.jpg'], description: 'Skeleton mechanical watch.' },
-            { id: 'watch-exp-1', name: 'OUPINKE Dragon Skeleton Watch', category: 'Watches', tier: 'Expensive', price: 1688, rating: 5, reviews: 19, amazonUrl: 'https://www.amazon.com/dp/B0FNM3LQ4X', images: ['https://m.media-amazon.com/images/I/811APV2dySL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81s+0DyvtJL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/91bnwzCUNFL._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Luxury tourbillon watch.' },
-            { id: 'watch-exp-2', name: 'Rado Captain Cook', category: 'Watches', tier: 'Expensive', price: 4700, rating: 4.9, reviews: 12, amazonUrl: 'https://www.amazon.com/dp/B095RTWVF4', images: ['https://m.media-amazon.com/images/I/7115xAzc9AS._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81OPd1Z-5RS._AC_SX675_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61Xx05I9GPS._AC_SX535_AIweblab1392912,T1_.jpg'], description: 'Swiss automatic watch.' },
-            { id: 'watch-exp-3', name: 'Patek Nautilus Complication', category: 'Watches', tier: 'Expensive', price: 2900, rating: 5, reviews: 8, amazonUrl: 'https://www.amazon.com/dp/B01M9GGHWF', images: ['https://m.media-amazon.com/images/I/61womeFalkL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/6124Y6BMdbL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61T+JJr4IML._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Perpetual calendar watch.' },
-            { id: 'perfume-cheap-1', name: 'Ambery Saffron Eau de Parfum', category: 'Perfumes', tier: 'Cheap', price: 29.99, rating: 4.5, reviews: 310, amazonUrl: 'https://www.amazon.com/dp/B0GXVPGQD7', images: ['https://m.media-amazon.com/images/I/81fpXBJyDKL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/618QUXn3GYL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/81WTKPLxRmL._SL1500_.jpg'], description: 'Saffron Amber perfume.' },
-            { id: 'perfume-cheap-2', name: 'Escentric 03 Body Wash', category: 'Perfumes', tier: 'Cheap', price: 55, rating: 4.6, reviews: 420, amazonUrl: 'https://www.amazon.com/dp/B07JQ74P2B', images: ['https://m.media-amazon.com/images/I/61Hdd6PWBfL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61Hdd6PWBfL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/611XECGQrVL._SL1500_.jpg'], description: 'Body Wash 200ml.' },
-            { id: 'perfume-cheap-3', name: 'Long Lasting Fougere Perfume Men', category: 'Perfumes', tier: 'Cheap', price: 44.99, rating: 4.4, reviews: 215, amazonUrl: 'https://www.amazon.com/dp/B0HJNQ9J56', images: ['https://m.media-amazon.com/images/I/41MQQ-qjvCL._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61deyNglfNL._SL1000_.jpg', 'https://m.media-amazon.com/images/I/71BxNNYi7eL._SL1000_.jpg'], description: 'Masculine fragrance.' },
-            { id: 'perfume-exp-1', name: 'Miss Dior', category: 'Perfumes', tier: 'Expensive', price: 264.24, rating: 5, reviews: 58, amazonUrl: 'https://www.amazon.com/dp/B0FQ5HW5JF', images: ['https://m.media-amazon.com/images/I/31sprQ3iVSL._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71WN93rr74L._SL1500_.jpg', 'https://m.media-amazon.com/images/I/71UsA1ZqaWL._SL1500_.jpg'], description: 'Dior Miss Essence 80ml.' },
-            { id: 'perfume-exp-2', name: 'Maison Francis Kurkdjian Grand Soir', category: 'Perfumes', tier: 'Expensive', price: 327, rating: 5, reviews: 58, amazonUrl: 'https://www.amazon.com/dp/B01KLII3EK', images: ['https://m.media-amazon.com/images/I/61K266gpsfL._SY679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/41eCox8yvcL._SY679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61lLe7AOv0L._SX425_AIweblab1392912,T1_.jpg'], description: 'Grand Soir Eau De Parfum.' },
-            { id: 'perfume-exp-3', name: 'INITIO Narcotic Delight', category: 'Perfumes', tier: 'Expensive', price: 420, rating: 4.9, reviews: 41, amazonUrl: 'https://www.amazon.com/dp/B0CTXKS12M', images: ['https://m.media-amazon.com/images/I/61qUIiPdYmL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61bXJblGxbL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61dNnuyj8VL._SL1500_.jpg'], description: 'Cherry Cognac Vanilla.' },
-            { id: 'bag-cheap-1', name: 'KARL LAGERFELD Maybelle', category: 'Bags', tier: 'Cheap', price: 62, rating: 4.6, reviews: 1240, amazonUrl: 'https://www.amazon.com/dp/B0BDKKFF1D', images: ['https://m.media-amazon.com/images/I/91rgGcRB1bL._AC_SX500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/819dHzon1cL._AC_SX500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71KTYPQsYJL._AC_SX500_AIweblab1392912,T1_.jpg'], description: 'Crossbody handbag.' },
-            { id: 'bag-cheap-2', name: 'Personalized Toiletry Bag Men', category: 'Bags', tier: 'Cheap', price: 19, rating: 4.5, reviews: 860, amazonUrl: 'https://www.amazon.com/dp/B0GF1Z53SD', images: ['https://m.media-amazon.com/images/I/81ju8Q9IaYL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/719PYbcAqHL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71Qiw+KVwaL._AC_SL1500_.jpg'], description: 'Travel shaving bag.' },
-            { id: 'bag-cheap-3', name: 'Carhartt Travel Kit Black', category: 'Bags', tier: 'Cheap', price: 18.39, rating: 4.7, reviews: 670, amazonUrl: 'https://www.amazon.com/dp/B0CVSFGMWY', images: ['https://m.media-amazon.com/images/I/81fW3MdKBzL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81kV8RBB4cL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61Gx0JG6gUL._AC_SL1000_.jpg'], description: 'Toiletry organizer.' },
-            { id: 'bag-exp-1', name: 'Time Resistance Doctor Bag', category: 'Bags', tier: 'Expensive', price: 490, rating: 5, reviews: 16, amazonUrl: 'https://www.amazon.com/dp/B00VX7TJRO', images: ['https://m.media-amazon.com/images/I/81-BSD3Ym+L._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81aa1D0XyuL._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81pfTOzuzqL._AC_SY625_AIweblab1392912,T1_.jpg'], description: 'Italian handmade bag.' },
-            { id: 'bag-exp-2', name: 'Donna Karan Satchel', category: 'Bags', tier: 'Expensive', price: 428, rating: 4.9, reviews: 38, amazonUrl: 'https://www.amazon.com/dp/B0HBRPNFG1', images: ['https://m.media-amazon.com/images/I/81Q83s7EZAL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81Vv8VVxwUL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81cHg3-XDSL._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Classic satchel.' },
-            { id: 'bag-exp-3', name: 'AllSaints Eden Holdall', category: 'Bags', tier: 'Expensive', price: 676.25, rating: 4.9, reviews: 27, amazonUrl: 'https://www.amazon.com/dp/B0HGHYMY73', images: ['https://m.media-amazon.com/images/I/61Ec7rFn7gL._AC_SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51S1Oj4hIzL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81+k0TwLzsL._AC_SL1500_.jpg'], description: 'Suede holdall.' },
-            { id: 'glass-cheap-1', name: 'CASIK&VUEK Sunglasses', category: 'Glasses', tier: 'Cheap', price: 14, rating: 4.5, reviews: 2310, amazonUrl: 'https://www.amazon.com/dp/B0GYSPSSQ8', images: ['https://m.media-amazon.com/images/I/71eaQ-PovAL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71qNEBIPxNL._AC_SX569_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71UCp8k93LL._AC_SX569_AIweblab1392912,T1_.jpg'], description: 'Rimless sunglasses.' },
-            { id: 'glass-cheap-2', name: 'VERSACE VE2140', category: 'Glasses', tier: 'Cheap', price: 92, rating: 4.6, reviews: 980, amazonUrl: 'https://www.amazon.com/dp/B00ANII4H0', images: ['https://m.media-amazon.com/images/I/61R-w52hlLL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51trCAtdstL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51K4ted+DPL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Pilot sunglasses.' },
-            { id: 'glass-cheap-3', name: 'Luxury Gold Frame Sunglasses', category: 'Glasses', tier: 'Cheap', price: 21, rating: 4.4, reviews: 1520, amazonUrl: 'https://www.amazon.com/dp/B0C6T46TFR', images: ['https://m.media-amazon.com/images/I/41ruQNkQZKL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/41d0mGHk2TL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/512O-TKYazL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Retro sunglasses.' },
-            { id: 'glass-exp-1', name: 'Randolph Engineering Aviator', category: 'Glasses', tier: 'Expensive', price: 395, rating: 4.9, reviews: 33, amazonUrl: 'https://www.amazon.com/dp/B08YH2JR6R?th=1&psc=1', images: ['https://m.media-amazon.com/images/I/411SyitCH-L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/611-CbIx04L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61ZLCUy4NuL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Polarized aviator.' },
-            { id: 'glass-exp-2', name: 'Persol', category: 'Glasses', tier: 'Expensive', price: 422, rating: 4.9, reviews: 21, amazonUrl: 'https://www.amazon.com/Persol-PO3380S-Sunglasses-Official-Eyewear/dp/B0G22ZNTFB/ref=sr_1_3_sspa?crid=3TXZB4JUBQPLD&dib=eyJ2IjoiMSJ9.gdSLiskxuJIluWpmuI5qz8NA-vI7_dIaaqhFigjVAp3u30T2QsG6UXgoquH49d_k1dzj1HnS-6e5iXGnZiQ6MZbSIzBxLyQFAti7cPGUK0RR_1UODhg4MkmUWXPvpTkk09IXT0ki3d96T79RTWDQ2o4HBZ7rw0cmMl9wpihe8_nAgLlHM3LtRsqYLr9HPKS6Vl5c27lOlgieF4n562TfQ4tcsuwIkohgUxmkREA2UFtjiQQ3Ksk6ob2WwtoiDtcXZbkLcFIB2IMqTZu7pAO5fsgCnFImNbgs8H9HAFzE2Yc.WcIzCnpDnxPGnAKzZrh0OLsWsK4QLMbKEN99BLR95go&dib_tag=se&keywords=luxury+glasses&qid=1796412840&sprefix=luxury+classes%2Caps%2C451&sr=8-3-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1', images: ['https://m.media-amazon.com/images/I/51rRju9KmnL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81XCbahiU3L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71EVGYrVRBL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Persol PO3380S Square Shape Sunglasses With Official Eyewear Kit', name: 'Ray-Ban Aviator Gold Luxury', }, { id: 'glass-exp-2', name: 'Persol', category: 'Glasses', tier: 'Expensive', price: 299, rating: 4.8, reviews: 45, amazonUrl: 'https://www.amazon.com/dp/B00ANII4H0', images: ['https://m.media-amazon.com/images/I/61R-w52hlLL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51trCAtdstL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51K4ted+DPL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Ray-Ban gold aviator.' }
+            { id: 'shoe-cheap-1', name: 'Cole Haan', category: 'Shoes', tier: 'Cheap', price: 128.00, rating: 4.5, reviews: 174, amazonUrl: 'https://www.amazon.com/dp/B0D7CP2W2L?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61+pn-u2sIL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61N8vF1o11L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51JFg2at+VL._AC_AIweblab1392912,T4_FMavif_SF695,463_PQ70_.jpg?aicid=detailPage-mediaBlock'], description: 'Cole Haan Men s Grandpro Tennis Sneaker' },
+            { id: 'shoe-cheap-2', name: 'Bruno Magli', category: 'Shoes', tier: 'Cheap', price: 375.00, rating: 4.5, reviews: 174, amazonUrl: 'https://www.amazon.com/dp/B0H3M7R4XS?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/816ASx2hHrL._AC_AIweblab1392912,T4_FMavif_SF695,521_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/81qsOk6jvTL._AC_AIweblab1392912,T4_FMavif_SF695,521_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/81L7a7O6A9L._AC_AIweblab1392912,T4_FMavif_SF695,521_PQ70_.jpg?aicid=detailPage-mediaBlock'], description: 'Bruno Magli Castano' },
+            { id: 'shoe-cheap-3', name: 'JITAI Mens Slippers', category: 'Shoes', tier: 'Cheap', price: 37.99, rating: 4.7, reviews: 412, amazonUrl: '', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51j5QFth7AL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/616QmWmHWoL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51Z3ividW-L._AC_SL1500_.jpg'], description: 'JITAI Mens Mules Velvet Slippers Slip-On Loafers for Men Casual Open Backless Sandals' },
+            { id: 'shoe-cheap-4', name: 'Cole Haan', category: 'Shoes', tier: 'Cheap', price: 100.00, rating: 4.5, reviews: 174, amazonUrl: 'https://www.amazon.com/dp/B0CRVFZKV3?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61N7OxV4bPL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/611xQ-oBoPL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71md9dBW+LL._AC_SL1500_.jpg'], description: 'Cole Haan Men s Grand Crosscourt Daily Sneaker' },
+            { id: 'shoe-cheap-5', name: 'Cole Haan Grand Crosscourt Sneaker', category: 'Shoes', tier: 'Cheap', price: 87, rating: 4.7, reviews: 412, amazonUrl: 'https://www.amazon.com/dp/B0HFKHP3Z8?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81TRvZoAg0L._AC_SL1500_.jpghttps://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71H2g2GmDWL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71LRFl3ZdTL._AC_SL1500_.jpg', ''], description: 'Mens Casual Shoes w/ High Density Foam Insole - Hidden Lace Up Slip On Mens Shoes Water-Resistant Men s Fashion Sneakers' },
+            { id: 'shoe-cheap-6', name: "ELANROMAN", category: 'Shoes', tier: 'Cheap', price: 109.99, rating: 4.3, reviews: 25033, amazonUrl: 'https://www.amazon.com/dp/B0H1HFDYJD?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51MQiKGJQPL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51ol3KCNSjL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61rzxlZnSXL._AC_SL1500_.jpg'], description: 'ELANROMAN Men s Patent Leather Loafers Wedding Party Prom Shoes' },
+            { id: 'shoe-exp-1', name: "John Varvatos", category: 'Shoes', tier: 'Expensive', price: 407, rating: 4.7, reviews: 184, amazonUrl: 'https://www.amazon.com/dp/B0GWNLFNVC?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rpwk2m9oL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/617dvYW2gRL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81KKU+VKE0L._AC_SL1500_.jpg'], description: 'John Varvatos Mens Venice Woven Slip on' },
+            { id: 'shoe-exp-2', name: "A Q U A T A l I A", category: 'Shoes', tier: 'Expensive', price: 450.00, rating: 4.7, reviews: 184, amazonUrl: 'https://www.amazon.com/dp/B0CVNN56R5?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61K6jYsGnrL._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MGBhv-ETL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41AAgnpFGQL._AC_.jpg'], description: 'Bruno Magli Men s Angelo Loafers, Leather Slip-On Dress Shoes' },
+            { id: 'shoe-exp-3', name: 'Allen Edmonds Men s Randolph 2.0 Dress Loafers', category: 'Shoes', tier: 'Expensive', price: 350, rating: 4.9, reviews: 64, amazonUrl: '', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81l4uOcGhmL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/41UPB1QM6+L._AC_.jpg', 'https://m.media-amazon.com/images/I/71Frtx4dHNL._AC_SL1500_.jpg'], description: 'Men s dress loafer, Handcrafted in America, Loafer for work and formal occasions, Goodyear welted, Extended sizes and widths' },
+            { id: 'shoe-exp-4', name: 'Nike Air Jordan 1 Low OG Mocha', category: 'Shoes', tier: 'Expensive', price: 800, rating: 5, reviews: 89, amazonUrl: 'https://www.amazon.com/dp/B0BPJNH89T?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/612FZeoWiQL._AC_AIweblab1392912,T4_FMavif_SF695,464_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/71cMhtLjt3L._AC_SX625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71ykYpewUaL._AC_SX625_AIweblab1392912,T1_.jpg'], description: 'Air Jordan 1 Low Mocha.' },
+            { id: 'shoe-exp-5', name: 'BARKER', category: 'Shoes', tier: 'Expensive', price: 625, rating: 4.9, reviews: 64, amazonUrl: 'https://www.amazon.com/dp/B0GWQXR6KW?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/715r5+2Qo6L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61db+TeCxpL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61+NOg8MwyL._AC_SL1500_.jpg'], description: 'BARKER Brando 2 Men s Brogue Oxford Shoes  Premium Leather Dress Shoes, Classic Lace-Up Formal Footwear with Leather Sole, Business, Professional & Smart-Casual Wear' },
+            { id: 'shoe-exp-6', name: 'John Varvatos mens ', category: 'Shoes', tier: 'Expensive', price: 919, rating: 4.9, reviews: 64, amazonUrl: 'https://www.amazon.com/dp/B0GH4QSC8C?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81HyYPfESnL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91cxNALSn2L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91i-0+eZXdL._AC_SL1500_.jpg'], description: 'John Varvatos mens Tom Petty Suede Zip Boot' },
+            { id: 'watch-cheap-1', name: 'MVMT Odyssey Men s', category: 'Watches', tier: 'Cheap', price: 168.00, rating: 4.6, reviews: 489, amazonUrl: 'https://www.amazon.com/MVMT-Odyssey-Quartz-Calfskin-Resistant/dp/B0DJG43NVZ/ref=sr_1_24_sspa?crid=ITXLBK4K16A3&dib=eyJ2IjoiMSJ9.h1sd3VdEQ5tIHgh6aHPcKjyAmWVkGOhR8vfDrdNdsf5AGGsI6zch8CeqsF83ef6nOQcsGCElkQx3n_TH4IHtQPedlXVOCeKjCWvGXpEZNdPKidZNTHRGwZoE9yNPpF5T4slRhngfpPgL0od2QgkA41v0OOw_W-InmqaiU3zpPy6MyKnghFTjr9vHXUaWYKunzPJKqGEwrlPshn_dR5WtloGBURZLgU2j5-P4EnlhX8uPuN-tkJGI-Ons2-znVOywKhviiB-d96Zg3VFeXkg38wJCjqRz7MFjGGQhDyUB5Us.0G7o6zOtxVtwhggKMQFdZOpcG1eVmpSvlVJj85A-e-A&dib_tag=se&keywords=watches%2Bfor%2Bmen&qid=1797592109&sprefix=watch%2Caps%2C645&sr=8-24-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1', images: ['https://m.media-amazon.com/images/I/61k3hUhhI8L._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61TdWZ8XCjL._AC_SL1200_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61cXa8ctTnL._AC_SL1200_.jpg'], description: 'MVMT Odyssey Men s 3 Hand Quartz Watch - Water Resistant 5ATM - Everyday Sport Wear for Him' },
+            { id: 'watch-cheap-2', name: 'Paras Crown', category: 'Watches', tier: 'Cheap', price: 142.47, rating: 4.7, reviews: 350, amazonUrl: 'https://www.amazon.com/Automatic-Stainless-Mechanical-Waterproof-Business/dp/B0FXKK16Z7/ref=sr_1_15_sspa?crid=ITXLBK4K16A3&dib=eyJ2IjoiMSJ9.f66dteQOjkC04IXzRjTWKMqQrdRgIlzRl6vNmzbCDENFCHSsNWUvLTJIT9_8KJ9c092a7Iohb_hDhwIK3UTHZXRQcl8qP8AzcGq17v8m_LUGeznaX5XOqHIc0XQdbCsNUnrqN9zzKGwxxy3QKni3w2NesKr8Ap2ZYuN9m2r-TnEwLjPcricHa1y8IcrxpBEIj0bILnHroVHDFZbW55JTCRX4fh5i6RuOMELDzTrzgzhZDMNQ-pDNaf6SkF0mElDDn3wjsQSatDUpsQ8av2YWS7pq_0_v6TDOu81DG5AcA-E.J4_osPuLdl4G0ud0kCF1_3pMKqxNo7M_BeUSbkKhqOI&dib_tag=se&keywords=watches%2Bfor%2Bmen&qid=1797592480&refinements=p_36%3A6000-22500&rnid=2661611011&sprefix=watch%2Caps%2C645&sr=8-15-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ckY3Ih8wL._AC_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51UtfLuH4zL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81x4k54hMtL._AC_SL1500_.jpg'], description: 'Paras Crown Watches for Men Stainless Steel Case Silicone Starp Automatic Analog 50M Waterproof Fashion Mens Watches Relojes De Hombre' },
+            { id: 'watch-cheap-3', name: 'B U L O V A', category: 'Watches', tier: 'Cheap', price: 384.95, rating: 4.5, reviews: 290, amazonUrl: 'https://www.amazon.com/Bulova-21-Jewel-Automatic-Skeleton-Resistant/dp/B01HGWCNS6/ref=sr_1_57?crid=13ZI6KOZHD25X&dib=eyJ2IjoiMSJ9.2ubPWfxtnFXFYqoRcqB_GVvk-3KLLQdtPoPkWBzdhBUjGKE-64BUS6bV_ye3o5ftf6G0Bv9OYRkgxHqEvtDNXp7vJv3awYUGg4bbq493F12KB0mSBZBuYmV-QEQiuj-GgmLwyZErw3x8wJoQ4rhZNA09odBba6f9PmG3sw51d0ypkwp8_RvKNNTy7D_QSHAqk-wbIy5m8BnfSC-crsK9VgN7U8qIHhCgVnS3GixQaI6E5GCjNzalniM80Q5sYDnMY66e36hBJ8Dp4ayQA1pCqNr5QyR0Q8sRNt5kcDoiWc4.4Bo37-ybQhEObT7Ng1im0okKt8yM9ZHGBcF-HeGYZeg&dib_tag=se&keywords=watch%2Bfor%2Bmen&qid=1797593999&refinements=p_36%3A8400-50000&rnid=2661611011&sprefix=watch%2B%2Caps%2C2175&sr=8-57&th=1', images: ['https://m.media-amazon.com/images/I/61Pw1MuskEL._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/61LLXQfQE4L._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/51lLgrssYkL._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock'], description: 'Bulova Men s Classic Sutton 21-Jewel Automatic Watch, 42 Hour Power Reserve, Skeleton Dial, 43mm' },
+            { id: 'watch-cheap-4', name: 'B U L O V A', category: 'Watches', tier: 'Cheap', price: 285.52, rating: 4.5, reviews: 290, amazonUrl: 'https://www.amazon.com/Bulova-Classic-Automatic-Croco-embossed-Leather/dp/B00CQ7I3WW/ref=sr_1_32?crid=2K21DKXZTOGRJ&dib=eyJ2IjoiMSJ9.sSW8SUbr2T0oIK_mB7wzQRuj6d2FudH2H2zXX-0wI_Fzma0wx8HZjJRCdV8RwIE_NEFZE31AWbKZGdmBaDzKJibYuS0JyoJmT_5dMbtEMdO-HsJUnZx-MYzLU6MAKbj4yae7ZtyUBDpSxOkhSkAMecO0Dg_xgVBfRcXmVdlvz7KDCj_ZMKcLzBWPbXdBv9kbEJG_D24GWcVf78Zw2ZTtgU6G9cEEdcxsZZPzQXI633-2FpwEVRa1ZjxetAVK0WNDrxV-EJAmqtmHwPj4eKZ35LATqVUcbWDxqNXErbcVS0c.pfwy00NF480qHTFs7a6SgqahglnlfXpFt-qkKUHfris&dib_tag=se&keywords=watches&qid=1797594835&refinements=p_36%3A22000-&rnid=2661611011&sprefix=%2Caps%2C489&sr=8-32&th=1', images: ['https://m.media-amazon.com/images/I/8172yqsTFPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/41vvTXd0ZnL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/8172yqsTFPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock'], description: 'Bulova Men s Classic 3-Hand Automatic Leather Strap Watch, 21-Jewels, Hack Feature, Luminous Hands and Markers,Open Aperture and Exhibition Case Back' },
+            { id: 'watch-cheap-5', name: 'PIERRE RICHARDSON', category: 'Watches', tier: 'Cheap', price: 299.99, rating: 4.5, reviews: 290, amazonUrl: 'https://www.amazon.com/PIERRE-RICHARDSON-PR5731-Skeleton-Watch/dp/B0FNWQVVGJ/ref=sr_1_1_sspa?crid=2K21DKXZTOGRJ&dib=eyJ2IjoiMSJ9.u1gW3VRloxxNfyxe9eYjzHsTTARZADBeLMj6KjQ6EY1hEgQYhB0ZONTc4OVmwlKnGkd4m2pXhJAXwcN8DaH3aWunAVyDZxGX7zCOYb9tDvMxk2nS2HxAHrDjiBKgkuROelNBaCatlK3imRAsJ_QhuREm8YVoRnQZOEdfsaJmAZYqdXuqKxVuDCKj06k8yhVShlYYqBYhxX9mu9H8M-5uTMgWX6lhGbUMYZTO6GIM1svlAF_LCvgXJ8CWXuu04N9pe9FGPKY4bsbnWdeHvF-8z4dcuJawQk07pMkoCVeeDA4.iuhoc2ku4z8nHe7hDu5GWkX2VUJCionSjmZHv8iqFyM&dib_tag=se&keywords=watches&qid=1797595068&refinements=p_36%3A22000-49000&rnid=2661611011&sprefix=%2Caps%2C489&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61SD9rUOSKL._AC_SL1080_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51j3vmk6nOL._AC_SL1080_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51D99Xkq6YL._AC_SL1080_.jpg'], description: 'PIERRE RICHARDSON PR5721 Men’s Skeleton Watch, Silver Stainless Steel, Automatic, 41mm, Sapphire, 5ATM' },
+            { id: 'watch-cheap-6', name: 'B U L O V A', category: 'Watches', tier: 'Cheap', price: 260, rating: 4.5, reviews: 290, amazonUrl: 'https://www.amazon.com/hz/mobile/mission/?_encoding=UTF8&p=rylmlZcZ3IzwhUMNpyIWG0Zd8SolV9eN1dFmZdLVxBd9xiNvuWsPXWT7BhpcNa2Cu0U%2B%2BqtoaT0%2Bxu7dnlhyiWUKPkEbdtOhWpa%2FYPW5NKzA2jcewBhuULHfGO6P%2FNI14HLFqmSf%2B5Xu7JQzHokm25SgNHyQV0hKFphbHk0I6r%2BP6KeLbZJWxUFmJwQa1fMa%2FO8qvllkoDiVhFSELisUNgpafNjjd9tL3GSnmJZe0grbtA%2BUgUhPuc3ve02N%2FHmv3uq%2BgMvgMXPZ91oEQTcBoD7Lr78o6TXl7MHLgfTZdyzRn9Lkbtfpl6UZ9jUxDEYQGEjrqKeANgp2GHU3sBGp3roINiGeJOIO%2B%2BrrSGPlY0TeNjJxuxw2j76j9fVOXUSXXevURyE09G%2FpoQZampuuvPI7sZHrpRnE%2BXHqPsq2Bg7fSiNlfkLKV9d4b5N%2FGAlHPJYxBCxWb7ISbf5jPddTcvfrmSIReVGVS2EatogoVx47jOFgPBfddFwA2s8zMND4%2FiYVIl58B3xnu0Q%2FHhxmru9RdP8bzx1dgbNoggJAURDxqfYhUgWYeKM9EbhcncGsMI1AYb7qwYE%3D&pd_rd_w=LXIyS&content-id=amzn1.sym.c455bc97-1544-4dbf-bc8a-b8ec724988f2%3Aamzn1.symc.2e505d5e-9fe3-400d-8bcb-239f12c73bd3&pf_rd_p=c455bc97-1544-4dbf-bc8a-b8ec724988f2&pf_rd_r=KF8NGZS5YFX8TV6SGNJB&pd_rd_wg=jIlWw&pd_rd_r=5cc7ca9d-0b8a-40a9-ac3b-2914e4db4f59&ref_=pd_hp_d_r_atf_ci_mcx_pd_gwa_ksf', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61B1pLkprEL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61B1pLkprEL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/8165+4aoHNL._AC_SL1500_.jpg'], description: 'Bulova Men s 3-Hand Quartz Watch with Diamond Dial and Edge to Edge Crystal' },
+            { id: 'watch-exp-1', name: 'AGELOCER', category: 'Watches', tier: 'Expensive', price: 1399.00, rating: 5, reviews: 19, amazonUrl: 'https://www.amazon.com/AGELOCER-Tourbillon-Original-Skeleton-Mechanical/dp/B0H7LTNNT5/ref=sr_1_8?crid=3C80569LSADNX&dib=eyJ2IjoiMSJ9.V9DjANkSYxQ4zOTUTYp4E-2RdLSNvf9zgIdqpz7VRxbeGcOfb0qum5rIxNfQvTzkYLy8Uim3vxiFnbsx1dtWiI-YDm73runr3twFRvygZ5isjoB1Pv4_5CrCCdQpnCBoxrQF6ooJ4Y2w6zKhKXXaPrNsFYnaQVC5wlBNbfGcME-23nhWMaGO9tBRlLW8JkGBmHhNIdNvY1uqdavapnBWMOXoZfiUwPdoHBQDa-Bd0KSOhlsB_xZHogxmyyQiSlQpMTRkau6U0zlO2iwvvaosgjssV0GxWFXPdjomibxexL0.xj3R55WMYERy2aG677LHSsUEuuV90sA_E1LrFmf41q8&dib_tag=se&keywords=watches%2Bfor%2Bmen&qid=1797595733&refinements=p_36%3A96000-&rnid=2661611011&sprefix=watc%2Caps%2C448&sr=8-8&th=1', images: ['https://m.media-amazon.com/images/I/71Tupyw6zsL._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/71HAa4UacgL._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock', 'https://m.media-amazon.com/images/I/712hG77ADML._AC_AIweblab1392912,T4_FMavif_SF695,695_PQ70_.jpg?aicid=detailPage-mediaBlock'], description: 'AGELOCER Manta Tourbillon Watches Men Original Design, Luxury Skeleton Mechanical Watch, Leather Strap, Gift' },
+            { id: 'watch-exp-2', name: 'Rado Captain Cook', category: 'Watches', tier: 'Expensive', price: 4700, rating: 4.9, reviews: 12, amazonUrl: 'https://www.amazon.com/dp/B095RTWVF4?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/7115xAzc9AS._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81OPd1Z-5RS._AC_SX675_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61Xx05I9GPS._AC_SX535_AIweblab1392912,T1_.jpg'], description: 'Swiss automatic watch.' },
+            { id: 'watch-exp-3', name: 'T O U R B I L L O N OUPINKE', category: 'Watches', tier: 'Expensive', price: 1688.00, rating: 5, reviews: 8, amazonUrl: 'https://www.amazon.com/OUPINKE-Tourbillon-Automatic-Mechanical-Waterproof/dp/B0FNM3LQ4X/ref=sr_1_9?crid=3J5OMEF88AOSH&dib=eyJ2IjoiMSJ9.zzK_uxPLhYLyOfYEG4iIVxGYGA67xlGAmEYGveEIVAbKYTEutTfgiQRLod2xN-bTnnYzAlYV52UVRdVqm-JdIrUKIA93S0aVuMB5SGxagS4FFh-8vDjMv6kv8LzNI4J8y0MJkeP5YMmOt6U_kH11xOZLP978nYEpdOQif2v-zNqua-mU9OktJw1Xz1INWsxJvrc08fHhkAZAV9JnG3fSc0MrmRVlEG0WT2wrQHVu8vOpzsoXgfqO3Ac2ySE5F0DfrpFYprNS2fUGS-2-PcGbqUwOnSgSgTTONKq7CprrlCI.42MPMw-_r6uoWgOYQX5cs6jteudfi94vEscs2vIEccU&dib_tag=se&keywords=watch%2Bfor%2Bmen&qid=1797606264&refinements=p_36%3A105000-&rnid=2661611011&sprefix=watchfor%2Caps%2C809&sr=8-9&th=1', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/811APV2dySL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91bnwzCUNFL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81s+0DyvtJL._AC_SL1500_.jpg'], description: 'Perpetual calendar watch.' },
+            { id: 'watch-exp-4', name: 'Patek Nautilus Complication', category: 'Watches', tier: 'Expensive', price: 2900, rating: 5, reviews: 8, amazonUrl: 'https://www.amazon.com/dp/B01M9GGHWF?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61womeFalkL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/6124Y6BMdbL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61T+JJr4IML._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Perpetual calendar watch.' },
+            { id: 'watch-exp-5', name: 'Alpina', category: 'Watches', tier: 'Expensive', price: 1116.00, rating: 5, reviews: 8, amazonUrl: 'https://www.amazon.com/Alpina-Startimer-Chronograph-Stainless-Sapphire/dp/B0D7QV6BTP/ref=sr_1_32_sspa?dib=eyJ2IjoiMSJ9.LGWoJ50sOLPbYJL5g-lZ1Pg99PYoUOOzWi9IN9H2sXXHLoAvRg-hZjxL_krkhaf--eCzB_FKOVaQVlib_HVpXOBm4yk5cfwXMRZLqWXr-5FsFB79x2UdWVe-vWRSiN5fE6dPJgGMKLkeEQ1uRYV_VuAFhFVQCjJvQyJEy8jxcK3PktCFWHFsOcWa35KH0QjeIG-kV4eI7eQ36FTH1DfykKWYkOPxu1HZSMurvPS_a1NCsVYFD9dEQo9vQnaHuCOQrmDFjmbo4H3-TKKxiQhpnti5ejro8bJXByd3pqyT7dw.jtC9JrG-qWyVEW7Tv81fnqCpTCNl68gguvkJrVs7KLs&dib_tag=se&keywords=watch%2Bfor%2Bmen&qid=1797606836&sr=8-32-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Hxv+pu3eL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71NnvfKT1QL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71oJ+7uokAL._AC_SL1500_.jpg'], description: 'Alpina Men s Alpiner Swiss Made Quartz Chronograph Watch, Stainless Steel, Sapphire Crystal, 41mm, 100M Water Resistant' },
+            { id: 'watch-exp-6', name: 'Heuer Monaco', category: 'Watches', tier: 'Expensive', price: 10900.00, rating: 5, reviews: 8, amazonUrl: 'https://www.amazon.com/TAG-Heuer-McQueen-Special-CAW211R-FC6401/dp/B07C7QQNMN/ref=sr_1_47?dib=eyJ2IjoiMSJ9.QQT3MG3kVGLkft9dzXTc6Sh-lC0ecMH-oEW2lWwzd9n9gWHXlKtYq-V6G_F5FmGxNZRVVmUYv1FBXNms2R_ZjMDniNkjA1HBRpX_BRagU_OudWxyK5gUbg_M-kkPAWcXkWD5v2qXTBOa5r2UO55vKz_eTk6joeInR4D4KVxoUcLgHRHfIIz6a5r1lQ8qpI8P-fn39uhyB-jcoJFBwbgIehxGONzOGMLZl_sXO-DtqphbQMahQe7u45lXERmxi1QZ-MNKGKcoFfiFsBByMpZEGgTWKxeTxVfl3kKI2rMJTHU.1WxezB-9Hu1icdlZaPrc0rGwf2ZPZyUSF6_RoERYrr4&dib_tag=se&keywords=rolex+watch&qid=1797607726&refinements=p_n_g-101015233022111%3A121075132011&rnid=121075130011&sr=8-47', images: ['https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71FORKXtwML._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mGXeC+ZmL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-52tgi-pL._AC_SL1000_.jpg'], description: 'Tag Heuer Monaco Gulf 2018 Chronograph Automatic Men s Watch CAW211R.FC6401' },
+            { id: 'perfume-cheap-1', name: 'Ambery Saffron Eau de Parfum', category: 'Perfumes', tier: 'Cheap', price: 29.99, rating: 4.5, reviews: 310, amazonUrl: 'https://www.amazon.com/dp/B0GXVPGQD7?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/81fpXBJyDKL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/618QUXn3GYL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/81WTKPLxRmL._SL1500_.jpg'], description: 'Saffron Amber perfume.' },
+            { id: 'perfume-cheap-2', name: 'Escentric 03 Body Wash', category: 'Perfumes', tier: 'Cheap', price: 55, rating: 4.6, reviews: 420, amazonUrl: 'https://www.amazon.com/dp/B07JQ74P2B?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61Hdd6PWBfL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61Hdd6PWBfL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/611XECGQrVL._SL1500_.jpg'], description: 'Body Wash 200ml.' },
+            { id: 'perfume-cheap-3', name: 'Long Lasting Fougere Perfume Men', category: 'Perfumes', tier: 'Cheap', price: 44.99, rating: 4.4, reviews: 215, amazonUrl: 'https://www.amazon.com/dp/B0HJNQ9J56?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/41MQQ-qjvCL._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61deyNglfNL._SL1000_.jpg', 'https://m.media-amazon.com/images/I/71BxNNYi7eL._SL1000_.jpg'], description: 'Masculine fragrance.' },
+            { id: 'perfume-exp-1', name: 'Miss Dior', category: 'Perfumes', tier: 'Expensive', price: 264.24, rating: 5, reviews: 58, amazonUrl: 'https://www.amazon.com/dp/B0FQ5HW5JF?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/31sprQ3iVSL._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71WN93rr74L._SL1500_.jpg', 'https://m.media-amazon.com/images/I/71UsA1ZqaWL._SL1500_.jpg'], description: 'Dior Miss Essence 80ml.' },
+            { id: 'perfume-exp-2', name: 'Maison Francis Kurkdjian Grand Soir', category: 'Perfumes', tier: 'Expensive', price: 327, rating: 5, reviews: 58, amazonUrl: 'https://www.amazon.com/dp/B01KLII3EK?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61K266gpsfL._SY679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/41eCox8yvcL._SY679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61lLe7AOv0L._SX425_AIweblab1392912,T1_.jpg'], description: 'Grand Soir Eau De Parfum.' },
+            { id: 'perfume-exp-3', name: 'INITIO Narcotic Delight', category: 'Perfumes', tier: 'Expensive', price: 420, rating: 4.9, reviews: 41, amazonUrl: 'https://www.amazon.com/dp/B0CTXKS12M?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61qUIiPdYmL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61bXJblGxbL._SL1500_.jpg', 'https://m.media-amazon.com/images/I/61dNnuyj8VL._SL1500_.jpg'], description: 'Cherry Cognac Vanilla.' },
+            { id: 'bag-cheap-1', name: 'KARL LAGERFELD Maybelle', category: 'Bags', tier: 'Cheap', price: 62, rating: 4.6, reviews: 1240, amazonUrl: 'https://www.amazon.com/dp/B0BDKKFF1D?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/91rgGcRB1bL._AC_SX500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/819dHzon1cL._AC_SX500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71KTYPQsYJL._AC_SX500_AIweblab1392912,T1_.jpg'], description: 'Crossbody handbag.' },
+            { id: 'bag-cheap-2', name: 'Personalized Toiletry Bag Men', category: 'Bags', tier: 'Cheap', price: 19, rating: 4.5, reviews: 860, amazonUrl: 'https://www.amazon.com/dp/B0GF1Z53SD?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/81ju8Q9IaYL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/719PYbcAqHL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71Qiw+KVwaL._AC_SL1500_.jpg'], description: 'Travel shaving bag.' },
+            { id: 'bag-cheap-3', name: 'Carhartt Travel Kit Black', category: 'Bags', tier: 'Cheap', price: 18.39, rating: 4.7, reviews: 670, amazonUrl: 'https://www.amazon.com/dp/B0CVSFGMWY?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/81fW3MdKBzL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81kV8RBB4cL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61Gx0JG6gUL._AC_SL1000_.jpg'], description: 'Toiletry organizer.' },
+            { id: 'bag-exp-1', name: 'Time Resistance Doctor Bag', category: 'Bags', tier: 'Expensive', price: 490, rating: 5, reviews: 16, amazonUrl: 'https://www.amazon.com/dp/B00VX7TJRO?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/81-BSD3Ym+L._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81aa1D0XyuL._AC_SY625_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81pfTOzuzqL._AC_SY625_AIweblab1392912,T1_.jpg'], description: 'Italian handmade bag.' },
+            { id: 'bag-exp-2', name: 'Donna Karan Satchel', category: 'Bags', tier: 'Expensive', price: 428, rating: 4.9, reviews: 38, amazonUrl: 'https://www.amazon.com/dp/B0HBRPNFG1?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/81Q83s7EZAL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81Vv8VVxwUL._AC_SY500_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81cHg3-XDSL._AC_SY500_AIweblab1392912,T1_.jpg'], description: 'Classic satchel.' },
+            { id: 'bag-exp-3', name: 'AllSaints Eden Holdall', category: 'Bags', tier: 'Expensive', price: 676.25, rating: 4.9, reviews: 27, amazonUrl: 'https://www.amazon.com/dp/B0HGHYMY73?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61Ec7rFn7gL._AC_SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51S1Oj4hIzL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81+k0TwLzsL._AC_SL1500_.jpg'], description: 'Suede holdall.' },
+            { id: 'glass-cheap-1', name: 'CASIK&VUEK Sunglasses', category: 'Glasses', tier: 'Cheap', price: 14, rating: 4.5, reviews: 2310, amazonUrl: 'https://www.amazon.com/dp/B0GYSPSSQ8?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/71eaQ-PovAL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71qNEBIPxNL._AC_SX569_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71UCp8k93LL._AC_SX569_AIweblab1392912,T1_.jpg'], description: 'Rimless sunglasses.' },
+            { id: 'glass-cheap-2', name: 'VERSACE VE2140', category: 'Glasses', tier: 'Cheap', price: 92, rating: 4.6, reviews: 980, amazonUrl: 'https://www.amazon.com/dp/B00ANII4H0?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61R-w52hlLL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51trCAtdstL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51K4ted+DPL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Pilot sunglasses.' },
+            { id: 'glass-cheap-3', name: 'Luxury Gold Frame Sunglasses', category: 'Glasses', tier: 'Cheap', price: 21, rating: 4.4, reviews: 1520, amazonUrl: 'https://www.amazon.com/dp/B0C6T46TFR?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/41ruQNkQZKL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/41d0mGHk2TL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/512O-TKYazL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Retro sunglasses.' },
+            { id: 'glass-exp-1', name: 'Randolph Engineering Aviator', category: 'Glasses', tier: 'Expensive', price: 395, rating: 4.9, reviews: 33, amazonUrl: 'https://www.amazon.com/dp/B08YH2JR6R?th=1&psc=1&tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/411SyitCH-L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/611-CbIx04L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/61ZLCUy4NuL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Polarized aviator.' },
+            { id: 'glass-exp-2', name: 'Persol', category: 'Glasses', tier: 'Expensive', price: 422, rating: 4.9, reviews: 21, amazonUrl: 'https://www.amazon.com/dp/B0G22ZNTFB?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/51rRju9KmnL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/81XCbahiU3L._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/71EVGYrVRBL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Persol PO3380S Square Shape Sunglasses With Official Eyewear Kit', name: 'Ray-Ban Aviator Gold Luxury', }, { id: 'glass-exp-2', name: 'Persol', category: 'Glasses', tier: 'Expensive', price: 299, rating: 4.8, reviews: 45, amazonUrl: 'https://www.amazon.com/dp/B00ANII4H0?tag=kickcz08-20', images: ['https://m.media-amazon.com/images/I/61R-w52hlLL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51trCAtdstL._AC_SX679_AIweblab1392912,T1_.jpg', 'https://m.media-amazon.com/images/I/51K4ted+DPL._AC_SX679_AIweblab1392912,T1_.jpg'], description: 'Ray-Ban gold aviator.' }
         ];
+
+        /* Buy link: if a product has no link, fall back to an Amazon search that also carries your tag */
+        function buyUrl(p) { return p.amazonUrl || ('https://www.amazon.com/s?k=' + encodeURIComponent(p.name) + '&tag=' + AFFILIATE_TAG); }
+
         let currentCategory = 'Shoes';
-        function cardHTML(p) { return `<div class="bg-charcoal border border-white/10 rounded-3xl overflow-hidden card-hover cursor-pointer" onclick="openProduct('${p.id}')"><img src="${p.images[0]}" class="product-img"><div class="p-5"><div class="flex gap-2"><span class="text-[10px] px-2 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold">${p.category}</span><span class="text-[10px] px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">${p.tier}</span></div><h3 class="font-bold mt-3">${p.name}</h3><p class="text-gray-400 text-sm mt-1">${p.description}</p><div class="flex justify-between mt-4"><span class="text-xl font-extrabold text-gold">$${p.price}</span><span class="text-xs text-gray-400">⭐ ${p.rating} (${p.reviews})</span></div><div class="mt-4 py-2.5 rounded-full bg-gold text-obsidian font-bold text-sm text-center">View Product →</div></div></div>` }
+        function cardHTML(p) { return `<div class="product-card bg-charcoal border border-white/10 rounded-3xl overflow-hidden card-hover cursor-pointer" onclick="openProduct('${p.id}')"><img src="${p.images[0]}" class="product-img"><div class="p-5"><div class="flex gap-2"><span class="text-[10px] px-2 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold">${p.category}</span><span class="text-[10px] px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">${p.tier}</span></div><h3 class="font-bold mt-3">${p.name}</h3><p class="text-gray-400 text-sm mt-1">${p.description}</p><div class="flex justify-between mt-4"><span class="text-xl font-extrabold text-gold">$${p.price}</span><span class="text-xs text-gray-400">⭐ ${p.rating} (${p.reviews})</span></div><div class="mt-4 py-2.5 rounded-full bg-gold text-obsidian font-bold text-sm text-center">View Product →</div></div></div>` }
+
+        function productCarouselHTML(products, carouselId) {
+            return `<div class="product-carousel-shell">
+                <button type="button" class="product-carousel-arrow prev" aria-label="Previous products" onclick="scrollProductCarousel('${carouselId}', -1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <div id="${carouselId}" class="product-carousel-track">${products.map(cardHTML).join('')}</div>
+                <button type="button" class="product-carousel-arrow next" aria-label="Next products" onclick="scrollProductCarousel('${carouselId}', 1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>`;
+        }
+
+        function scrollProductCarousel(carouselId, direction) {
+            const track = document.getElementById(carouselId);
+            if (!track) return;
+            const card = track.querySelector('.product-card');
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
+            const distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.85;
+            track.scrollBy({ left: direction * distance, behavior: 'smooth' });
+        }
+
+        /* ===== HERO SHOWCASE: change these 3 IDs to swap products in the boxes ===== */
+        const HERO_SHOWCASE_IDS = ['watch-exp-2', 'shoe-exp-1', 'perfume-exp-3'];
+        function renderHeroShowcase() {
+            const box = document.getElementById('hero-showcase');
+            if (!box) return;
+            const classes = ['sc-1 sc-float', 'sc-2 sc-float d2', 'sc-4 sc-float d3'];
+            const fmt = n => '$' + Number(n).toLocaleString('en-US');
+            box.innerHTML = HERO_SHOWCASE_IDS.map((id, i) => {
+                const p = KICKZK_PRODUCTS.find(x => x.id === id);
+                if (!p) return '';
+                return `<div class="sc-card ${classes[i]}" onclick="openProduct('${p.id}')"><img src="${p.images[0]}" alt="${p.name}" loading="eager"><div class="sc-label"><div><div class="c">${p.category}</div><div class="n">${p.name}</div></div><div class="p">${fmt(p.price)}</div></div></div>`;
+            }).join('');
+        }
+
         function renderNav() { document.getElementById('desktop-nav').innerHTML = CATEGORIES.map(c => `<div class="mega-menu-wrapper relative"><button onclick="openCategory('${c.id}')" class="px-3 py-2 text-sm hover:text-gold">${c.title} <i class="fa-solid fa-chevron-down text-[9px]"></i></button><div class="mega-menu-panel absolute left-0 top-full mt-1 w-[520px] bg-charcoal border border-gold/30 rounded-2xl shadow-2xl p-5 z-50"><h4 class="font-bold text-gold">${c.title}</h4><p class="text-xs text-gray-400">${c.sub}</p><button onclick="openCategory('${c.id}')" class="mt-3 px-3 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold">View All →</button><div class="grid grid-cols-2 gap-2 mt-3">${KICKZK_PRODUCTS.filter(x => x.category === c.id).slice(0, 2).map(x => `<div class="cursor-pointer" onclick="openProduct('${x.id}')"><img src="${x.images[0]}" class="w-full h-20 object-contain bg-white rounded-xl p-1"><p class="text-xs mt-1">${x.name}</p><p class="text-gold text-xs font-bold">$${x.price}</p></div>`).join('')}</div></div></div>`).join(''); document.getElementById('mobile-nav-links').innerHTML = CATEGORIES.map(c => `<button onclick="openCategory('${c.id}');toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span>${c.title}</span><span class="text-gold">→</span></button>`).join(''); document.getElementById('footer-category-links').innerHTML = CATEGORIES.map(c => `<li><button onclick="openCategory('${c.id}')" class="hover:text-gold">${c.title}</button></li>`).join(''); document.getElementById('quick-jump-pills').innerHTML = CATEGORIES.map(c => `<button onclick="openCategory('${c.id}')" class="px-4 py-2 rounded-full bg-charcoal border border-gold/30 text-sm hover:bg-gold hover:text-obsidian">${c.title} →</button>`).join(''); }
-        function renderHomeSections() { document.getElementById('catalog-sections-container').innerHTML = CATEGORIES.map(c => { const cheap = KICKZK_PRODUCTS.filter(x => x.category === c.id && x.tier === 'Cheap'); const exp = KICKZK_PRODUCTS.filter(x => x.category === c.id && x.tier === 'Expensive'); return `<section class="max-w-7xl mx-auto px-4 py-12"><div class="flex justify-between items-end"><div><h2 class="text-2xl sm:text-3xl font-extrabold">${c.title}</h2><p class="text-gray-400 text-sm">${c.sub}</p></div><button onclick="openCategory('${c.id}')" class="text-gold text-sm">View All →</button></div><p class="text-xs uppercase tracking-widest text-gray-400 mt-6 mb-3">Affordable Steals</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${cheap.map(cardHTML).join('')}</div><p class="text-xs uppercase tracking-widest text-gold mt-10 mb-3">Luxury Finds</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${exp.map(cardHTML).join('')}</div></section>` }).join(''); }
+        function renderHomeSections() {
+            document.getElementById('catalog-sections-container').innerHTML = CATEGORIES.map(c => {
+                const cheap = KICKZK_PRODUCTS.filter(x => x.category === c.id && x.tier === 'Cheap');
+                const exp = KICKZK_PRODUCTS.filter(x => x.category === c.id && x.tier === 'Expensive');
+                const safeId = c.id.toLowerCase();
+                return `<section class="max-w-7xl mx-auto px-4 py-12">
+                    <div class="flex justify-between items-end">
+                        <div><h2 class="text-2xl sm:text-3xl font-extrabold">${c.title}</h2><p class="text-gray-400 text-sm">${c.sub}</p></div>
+                        <button onclick="openCategory('${c.id}')" class="text-gold text-sm">View All →</button>
+                    </div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mt-6 mb-3">Affordable Steals</p>
+                    ${productCarouselHTML(cheap, `home-${safeId}-cheap`)}
+                    <p class="text-xs uppercase tracking-widest text-gold mt-6 mb-3">Luxury Finds</p>
+                    ${productCarouselHTML(exp, `home-${safeId}-luxury`)}
+                </section>`;
+            }).join('');
+        }
         function navigateToHome(e) { if (e) e.preventDefault(); document.getElementById('home-view').classList.remove('hidden'); document.getElementById('category-view').classList.add('hidden'); document.getElementById('product-detail-view').classList.add('hidden'); document.getElementById('search-results-section').classList.add('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function toggleMobileMenu(force) { const d = document.getElementById('mobile-drawer'), o = document.getElementById('mobile-drawer-overlay'); const open = force !== undefined ? force : d.classList.contains('-translate-x-full'); d.classList.toggle('-translate-x-full', !open); o.classList.toggle('hidden', !open); }
-        function openCategory(cat) { currentCategory = cat; document.getElementById('home-view').classList.add('hidden'); document.getElementById('product-detail-view').classList.add('hidden'); document.getElementById('category-view').classList.remove('hidden'); const c = CATEGORIES.find(x => x.id === cat); document.getElementById('category-title').textContent = c.title; document.getElementById('category-subtitle').textContent = c.sub; const cheap = KICKZK_PRODUCTS.filter(x => x.category === cat && x.tier === 'Cheap'); const exp = KICKZK_PRODUCTS.filter(x => x.category === cat && x.tier === 'Expensive'); document.getElementById('category-products-grid').innerHTML = `<div class="col-span-full"><p class="text-xs uppercase tracking-widest text-gray-400">Affordable Steals</p></div>${cheap.map(cardHTML).join('')}<div class="col-span-full"><p class="text-xs uppercase tracking-widest text-gold mt-6">Luxury Finds</p></div>${exp.map(cardHTML).join('')}`; window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function openProduct(id) { const p = KICKZK_PRODUCTS.find(x => x.id === id); if (!p) return; document.getElementById('home-view').classList.add('hidden'); document.getElementById('category-view').classList.add('hidden'); document.getElementById('product-detail-view').classList.remove('hidden'); document.getElementById('pdp-breadcrumb').textContent = `Home / ${p.category} / ${p.name}`; document.getElementById('pdp-container').innerHTML = `<div class="grid md:grid-cols-2 gap-10"><div><img src="${p.images[0]}" class="pdp-img"><div class="flex gap-3 mt-3">${p.images.map(im => `<img src="${im}" onclick="document.querySelector('.pdp-img').src='${im}'" class="w-20 h-20 object-contain bg-white rounded-xl cursor-pointer p-1">`).join('')}</div></div><div><span class="text-xs text-gold">${p.category} • ${p.tier}</span><h1 class="text-3xl font-extrabold mt-2">${p.name}</h1><p class="text-gray-400 mt-3">${p.description}</p><div class="text-3xl font-extrabold text-gold mt-5">$${p.price}</div><p class="text-sm text-gray-400 mt-1">⭐ ${p.rating} • ${p.reviews} reviews</p><a href="${p.amazonUrl}" target="_blank" class="block text-center mt-6 py-3.5 rounded-full gold-gradient-bg text-obsidian font-bold">Buy on Amazon →</a></div></div>`; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function openCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('product-detail-view').classList.add('hidden');
+            document.getElementById('category-view').classList.remove('hidden');
+            const c = CATEGORIES.find(x => x.id === cat);
+            document.getElementById('category-title').textContent = c.title;
+            document.getElementById('category-subtitle').textContent = c.sub;
+            const cheap = KICKZK_PRODUCTS.filter(x => x.category === cat && x.tier === 'Cheap');
+            const exp = KICKZK_PRODUCTS.filter(x => x.category === cat && x.tier === 'Expensive');
+            const safeId = cat.toLowerCase();
+            document.getElementById('category-products-grid').innerHTML = `
+                <div class="col-span-full"><p class="text-xs uppercase tracking-widest text-gray-400">Affordable Steals</p></div>
+                <div class="col-span-full">${productCarouselHTML(cheap, `category-${safeId}-cheap`)}</div>
+                <div class="col-span-full"><p class="text-xs uppercase tracking-widest text-gold mt-6">Luxury Finds</p></div>
+                <div class="col-span-full">${productCarouselHTML(exp, `category-${safeId}-luxury`)}</div>`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function openProduct(id) { const p = KICKZK_PRODUCTS.find(x => x.id === id); if (!p) return; document.getElementById('home-view').classList.add('hidden'); document.getElementById('category-view').classList.add('hidden'); document.getElementById('product-detail-view').classList.remove('hidden'); document.getElementById('pdp-breadcrumb').textContent = `Home / ${p.category} / ${p.name}`; document.getElementById('pdp-container').innerHTML = `<div class="grid md:grid-cols-2 gap-10"><div><img src="${p.images[0]}" class="pdp-img"><div class="flex gap-3 mt-3">${p.images.map(im => `<img src="${im}" onclick="document.querySelector('.pdp-img').src='${im}'" class="w-20 h-20 object-contain bg-white rounded-xl cursor-pointer p-1">`).join('')}</div></div><div><span class="text-xs text-gold">${p.category} • ${p.tier}</span><h1 class="text-3xl font-extrabold mt-2">${p.name}</h1><p class="text-gray-400 mt-3">${p.description}</p><div class="text-3xl font-extrabold text-gold mt-5">$${p.price}</div><p class="text-sm text-gray-400 mt-1">⭐ ${p.rating} • ${p.reviews} reviews</p><a href="${buyUrl(p)}" target="_blank" rel="sponsored noopener" class="block text-center mt-6 py-3.5 rounded-full gold-gradient-bg text-obsidian font-bold">Buy on Amazon →</a></div></div>`; window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function clearSearch() { document.getElementById('global-search-input').value = ''; document.getElementById('search-dropdown').classList.add('hidden'); document.getElementById('clear-search-btn').classList.add('hidden'); document.getElementById('search-results-section').classList.add('hidden'); }
         document.getElementById('global-search-input').addEventListener('input', function (e) { const q = e.target.value.trim().toLowerCase(); document.getElementById('clear-search-btn').classList.toggle('hidden', !q); if (!q) { document.getElementById('search-dropdown').classList.add('hidden'); return; } const res = KICKZK_PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)); document.getElementById('search-result-count').textContent = res.length + ' items'; document.getElementById('search-dropdown-list').innerHTML = res.slice(0, 6).map(p => `<div class="flex gap-3 p-3 cursor-pointer hover:bg-white/5" onclick="openProduct('${p.id}');document.getElementById('search-dropdown').classList.add('hidden')"><img src="${p.images[0]}" class="w-12 h-12 object-contain bg-white rounded-lg p-1"><div><p class="text-sm font-semibold">${p.name}</p><p class="text-gold text-xs font-bold">$${p.price}</p></div></div>`).join(''); document.getElementById('search-dropdown').classList.remove('hidden'); });
-        renderNav(); renderHomeSections();
+        renderNav(); renderHomeSections(); renderHeroShowcase();
     </script>
 </body>
 
